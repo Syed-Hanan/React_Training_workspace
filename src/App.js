@@ -1,23 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+//import './App.css';
+import GetAllBooks from './components/GetAllBooks';
+import AddBook from './components/AddBook';
+import EditBook from './components/EditBook';
+import Header from './components/Header';
+import Login from './components/Login';
+import Register from './components/Register';
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+   
+      <BrowserRouter>
+         <Header />
+        <Routes>
+          <Route path='/' element={<Login />}/>
+          <Route path='/login' element={<Login />}/>
+          <Route path='/getallbooks' element={<GetAllBooks />}/>
+          <Route path='/addbook' element={<AddBook />}/>
+          <Route path='/edit/:id' element={<EditBook />}/>
+          <Route path='register' element={<Register/>}/>
+        </Routes>
+      </BrowserRouter>
     </div>
   );
 }
